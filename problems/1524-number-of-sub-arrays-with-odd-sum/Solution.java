@@ -1,24 +1,19 @@
 class Solution {
-    private final int MOD = (int) 1e9 + 7;
-
     public int numOfSubarrays(int[] arr) {
-        int result = 0;
+        int[] f = new int[2];
+        f[0]++;
 
-        int odd = 0;
-        int even = 0;
+        int sum = 0;
+        long result = 0;
 
-        for (int num : arr) {
-            if (num % 2 == 0) {
-                even++;
-            } else {
-                int nextOdd = even + 1;
-                even = odd;
-                odd = nextOdd;
-            }
+        for (int x : arr) {
+            sum += x;
 
-            result = (result + odd) % MOD;
+            result += sum % 2 == 0 ? f[1] : f[0];
+
+            f[sum % 2]++;
         }
 
-        return result;
+        return (int) (result % 1000000007);
     }
 }
