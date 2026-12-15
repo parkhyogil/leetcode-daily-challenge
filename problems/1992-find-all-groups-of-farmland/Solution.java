@@ -7,32 +7,37 @@ class Solution {
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-                if (land[i][j] == 1) {
-                    list.add(groupLand(i, j, land));
+                if (land[i][j] == 0) {
+                    continue;
+                }
+
+                int r2 = i;
+                int c2 = j;
+
+                while (r2 < m && land[r2][j] == 1) {
+                    r2++;
+                }
+
+                while (c2 < n && land[i][c2] == 1) {
+                    c2++;
+                }
+
+                list.add(new int[] {i, j, r2 - 1, c2 - 1});
+
+                for (int r = i; r < r2; r++) {
+                    for (int c = j; c < c2; c++) {
+                        land[r][c] = 0;
+                    }
                 }
             }
         }
 
-        return list.toArray(new int[list.size()][]);
-    }
+        int[][] result = new int[list.size()][];
 
-    private int[] groupLand(int r, int c, int[][] land) {
-        int r2 = r;
-        while (r2 + 1 < land.length && land[r2 + 1][c] == 1) {
-            r2++;
+        for (int i = 0; i < result.length; i++) {
+            result[i] = list.get(i);
         }
 
-        int c2 = c;
-        while (c2 + 1 < land[0].length && land[r][c2 + 1] == 1) {
-            c2++;
-        }
-
-        for (int i = r; i <= r2; i++) {
-            for (int j = c; j <= c2; j++) {
-                land[i][j] = 0;
-            }
-        }
-
-        return new int[] {r, c, r2, c2};
+        return result;
     }
 }
