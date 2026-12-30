@@ -1,18 +1,20 @@
 class Solution {
     public String kthDistinct(String[] arr, int k) {
-        Map<String, Integer> frequencyMap = new HashMap<>();
+        Map<String, Integer> map = new HashMap<>();
 
         for (String s : arr) {
-            frequencyMap.put(s, frequencyMap.getOrDefault(s, 0) + 1);
+            map.merge(s, 1, Integer::sum);
         }
 
-        for (String s : arr) {
-            if (frequencyMap.get(s) == 1) {
-                k--;
-            }
+        int count = 0;
 
-            if (k == 0) {
-                return s;
+        for (String s : arr) {
+            if (map.get(s) == 1) {
+                count++;
+
+                if (count == k) {
+                    return s;
+                }
             }
         }
 
